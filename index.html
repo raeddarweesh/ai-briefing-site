@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Briefing — automated AI news Shorts</title>
+<meta name="description" content="AI Briefing generates and uploads short AI-news videos to one YouTube channel, @SketchWithAi.">
+<!--
+  Homepage for the OAuth consent screen. Google asks for an "App homepage" and a
+  "Privacy policy" URL on a domain the developer controls; this page and
+  privacy.html are those two URLs. It is deliberately one static file with the
+  CSS inline, so it can be hosted anywhere without a build step.
+
+  Before hosting: check the contact address below is right, then after deploying
+  run bin/site_check.py against the live URL - it checks this page the way
+  Google's Branding form will.
+-->
+<style>
+  :root{
+    --bg:#070A12; --surface:#0E1626; --line:rgba(238,242,255,.12);
+    --text:#EEF2FF; --muted:#9AA6C4; --primary:#4F7DFF; --accent:#37E0B0;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(79,125,255,.20), transparent 60%),
+      radial-gradient(900px 600px at 100% 10%, rgba(55,224,176,.13), transparent 55%),
+      var(--bg);
+    color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:56px 24px 72px}
+  header{display:flex; align-items:center; gap:14px; margin-bottom:40px}
+  header img{width:56px; height:56px; border-radius:14px; background:#0B1220}
+  .brand{font-weight:650; letter-spacing:.02em; font-size:19px}
+  .brand small{display:block; font-weight:400; color:var(--muted); font-size:13px; letter-spacing:0}
+  h1{font-size:clamp(28px,4.4vw,40px); line-height:1.15; margin:0 0 14px; letter-spacing:-.02em}
+  h2{font-size:15px; text-transform:uppercase; letter-spacing:.14em; color:var(--accent); margin:44px 0 12px}
+  p{color:#D5DCF0; margin:0 0 16px}
+  a{color:var(--text); text-decoration:none; border-bottom:1px solid rgba(238,242,255,.35)}
+  a:hover{border-bottom-color:var(--accent); color:#fff}
+  ul{padding-left:20px; color:#D5DCF0}
+  li{margin:6px 0}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+        border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin:0 0 18px}
+  .links{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px}
+  .links a{border:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:999px;
+           padding:9px 16px; font-size:14px; background:rgba(255,255,255,.03)}
+  .links a:hover{border-color:var(--accent)}
+  footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+         color:var(--muted); font-size:13px}
+  code{background:rgba(255,255,255,.07); padding:2px 6px; border-radius:6px; font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="logo-120.png" alt="AI Briefing logo" width="56" height="56">
+    <div class="brand">AI Briefing<small>automated AI news Shorts</small></div>
+  </header>
+
+  <h1>One AI-news short a day, made to a schedule.</h1>
+
+  <p>AI Briefing is a personal automation tool. It produces a vertical short video
+     summarising the day's artificial-intelligence news and publishes it to a single
+     YouTube channel that its operator runs,
+     <a href="https://www.youtube.com/@SketchWithAi">@SketchWithAi</a>.</p>
+
+  <p>It is not a public service and it is not offered to third parties. There is one
+     user: the operator. The only Google account it ever touches is the operator's own.</p>
+
+  <h2>What it does</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Gathers</strong> headlines from public RSS feeds of AI and technology news
+          publishers.</li>
+      <li><strong>Writes</strong> a short script with the Gemini API, recording the source URL
+          and a verbatim quotation for every claim it makes.</li>
+      <li><strong>Checks</strong> each claim against that source before the video is built.
+          Anything the source does not support is dropped.</li>
+      <li><strong>Narrates, renders and uploads</strong> the finished video to the operator's
+          channel with the YouTube Data API, once a day.</li>
+    </ul>
+  </div>
+
+  <h2>YouTube API Services</h2>
+  <div class="card">
+    <p>This application uses <strong>YouTube API Services</strong>. By using it, you are
+       agreeing to be bound by the
+       <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+    <p>It asks for three things, and nothing else:</p>
+    <ul>
+      <li><code>youtube.upload</code> — to upload videos to the channel the operator chooses;</li>
+      <li><code>youtube.readonly</code> — to read that channel's own id, title and handle, so the
+          operator can confirm the right channel was connected;</li>
+      <li><code>userinfo.email</code> — to show which account granted access.</li>
+    </ul>
+    <p>The operator can revoke this application's access at any time at
+       <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+    <p>Google's handling of your data is described in the
+       <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, and
+       applications using Google APIs must follow the
+       <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+       Services User Data Policy</a>, including its Limited Use requirements.</p>
+  </div>
+
+  <h2>Read</h2>
+  <div class="links">
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of service</a>
+    <a href="https://www.youtube.com/@SketchWithAi">The channel</a>
+    <a href="mailto:zirconium.sw@gmail.com">Contact</a>
+  </div>
+
+  <footer>
+    AI Briefing is a personal, non-commercial automation project. Narration and visuals are
+    AI-generated; every episode links its sources in the description. See the
+    <a href="privacy.html">privacy policy</a> for how credentials are stored, and the
+    <a href="terms.html">terms of service</a>.
+  </footer>
+
+</div>
+</body>
+</html>
